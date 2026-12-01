@@ -1,0 +1,36 @@
+# Base for openspec/config.yaml in repositories using this kit.
+# Copy this into the repo's openspec/config.yaml, then add the project context
+# below the marker line. Keep the shared part identical to this file, so it is
+# easy to compare after a sync (diff against .keephub-ai/openspec/config.base.yaml).
+schema: spec-driven
+
+context: |
+  Language: English. All artifacts MUST be written in English, even when the
+  conversation is in another language. Keep OpenSpec structural headings and
+  SHALL/MUST/WHEN/THEN keywords exactly as OpenSpec defines them.
+
+  This repository follows the workflow in .keephub-ai/ (read
+  .keephub-ai/workflow.md for the overview). In particular:
+  - .keephub-ai/openspec-guide.md for how to write specs: capabilities,
+    requirements, scenarios, and the brownfield rule (only specify behaviour
+    this change touches; do not document untouched parts of the codebase).
+  - .keephub-ai/review-gates.md for the gates every change goes through
+    (plan review, code review, verification).
+  - .keephub-ai/workflow.md for the steps of a change (propose, plan review,
+    implement, verify, pull request, archive as the last commit before merge).
+  Files in .keephub-ai/ are managed and synced; never edit them in this
+  repository.
+
+  # --- Project context below this line ---
+  Project facts and commands: AGENTS.md (currently a template).
+  Existing capabilities and open changes: none yet.
+
+rules:
+  proposal:
+    - Only specify behaviour this change touches (brownfield); do not document untouched parts of the codebase.
+    - In Why, name the trigger (ticket, bug, or finding).
+  specs:
+    - Every requirement has at least one scenario, including a failure or edge case where one exists.
+    - Use concrete values in scenarios, not placeholders.
+  tasks:
+    - End with a task that runs the verification commands listed in AGENTS.md.
